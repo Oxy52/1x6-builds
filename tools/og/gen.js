@@ -4,6 +4,7 @@ const C=[
  {f:'main',t:'Dota 2, CS2 и Deadlock<br>в одном месте',s:'Сборки, мета, скины, сетки героев и мини-игры',p:['Dota 1x6','Мета Dota 2','Скины CS2','Deadlock'],a:['bg/hd2/juggernaut.webp','bg/hcs/7.webp','bg/hdl/9.webp'],g:'#e8564a',g2:'#5b3fd1'},
  {f:'dota2',t:'Мета Dota 2<br>по статистике',s:'Винрейт по рангам и ролям, сборки, контрпики, профили',p:['Все герои','Пикер','Топ MMR','Кто заруинил?'],a:['bg/hd2/invoker.webp'],g:'#e8564a',g2:'#b8641e'},
  {f:'chc',t:'Custom Hero Chaos<br>готовые билды',s:'Лучшие способности и предметы для каждого героя',p:['Билды','Способности','Сетки'],a:['bg/hd2/pudge.webp'],g:'#c0392b',g2:'#7b2fbf'},
+ {f:'midway',t:'Балаган безумия<br>лучшие билды',s:'Все 31 герой: примочки, сувениры, предметы, тир',p:['Тир-лист','Билды','Шестерёнки'],a:['bg/hd2/legioncommander.webp'],g:'#d6336c',g2:'#e8901c'},
  {f:'cs',t:'Counter-Strike 2<br>цены скинов',s:'Сравнение маркетов, новости, рейтинг команд',p:['Скины','Избранное','Новости'],a:['bg/hcs/3.webp'],g:'#d98a1c',g2:'#1f5fbf'},
  {f:'deadlock',t:'Deadlock<br>герои и сборки',s:'Прокачка по статистике, предметы, новости',p:['Герои','Сборки','Новости'],a:['bg/hdl/3.webp'],g:'#2f9e7a',g2:'#6a3fd1'},
 ];
@@ -23,6 +24,6 @@ p{font-size:28px;color:#ffffffcc;margin-top:18px}
 </style></head><body><div class=bg></div><div class=art>${c.a.map(x=>`<img src="${R+x}">`).join('')}</div><div class=fade></div>
 <div class=w><div class=br><img src="${R}logo.png"><div><div class=n>BLAZECREST</div><div class=u>blazecrest.vercel.app</div></div></div>
 <h1>${c.t}</h1><p>${c.s}</p><div class=ch>${c.p.map(x=>`<span>${x}</span>`).join('')}</div></div></body></html>`;
-(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1200,height:630}});
-for(const c of C){require('fs').writeFileSync(require('os').tmpdir()+'/og_t.html',html(c));await p.goto('file://'+require('os').tmpdir()+'/og_t.html',{waitUntil:'load'});await p.waitForTimeout(300);await p.screenshot({path:`/home/claude/1x6-builds/og/${c.f}.png`});}
+(async()=>{const b=await chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME}:{});const p=await b.newPage({viewport:{width:1200,height:630}});
+for(const c of C.filter(c=>!process.argv[2]||c.f===process.argv[2])){require('fs').writeFileSync(require('os').tmpdir()+'/og_t.html',html(c));await p.goto('file://'+require('os').tmpdir()+'/og_t.html',{waitUntil:'load'});await p.waitForTimeout(300);await p.screenshot({path:`/home/claude/1x6-builds/og/${c.f}.png`});}
 await b.close();})();

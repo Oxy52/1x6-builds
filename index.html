@@ -1081,6 +1081,56 @@
   .chc-ban-fx i { position: absolute; width: 46px; height: 46px; border-radius: 12px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.05); transform: rotate(12deg); animation: chcFloat 7s ease-in-out infinite; }
   .chc-ban-fx i:nth-child(1) { right: 6%; top: 12%; } .chc-ban-fx i:nth-child(2) { right: 18%; top: 48%; width: 34px; height: 34px; animation-delay: -2s; } .chc-ban-fx i:nth-child(3) { right: 4%; bottom: 10%; width: 28px; height: 28px; animation-delay: -4s; }
   .chc-ban-fx i:nth-child(4) { right: 30%; top: 8%; width: 22px; height: 22px; animation-delay: -1s; } .chc-ban-fx i:nth-child(5) { right: 28%; bottom: 8%; width: 30px; height: 30px; animation-delay: -3s; } .chc-ban-fx i:nth-child(6) { right: 12%; top: 30%; width: 18px; height: 18px; animation-delay: -5s; }
+  /* Балаган безумия */
+  .mw-ban { position: relative; overflow: hidden; padding: 26px 22px 22px; border-radius: 24px; margin-bottom: 14px; border: 1px solid rgba(255,255,255,.1); background: radial-gradient(120% 140% at 0% 0%, rgba(255,64,129,.45), transparent 55%), radial-gradient(120% 140% at 100% 100%, rgba(255,176,46,.35), transparent 55%), repeating-linear-gradient(115deg, #1a0d1f 0 26px, #140a18 26px 52px); }
+  .mw-ban small { position: relative; font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: #ffb2d0; }
+  .mw-ban h2 { position: relative; margin: 6px 0 8px; font-family: var(--display); font-size: clamp(30px, 8vw, 46px); line-height: 1; letter-spacing: -1px; color: #fff; }
+  .mw-ban h2 span { background: linear-gradient(90deg, #ff4f9a, #ffb02e, #ffe36e); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .mw-ban p { position: relative; margin: 0; max-width: 560px; color: rgba(255,255,255,.8); font-size: 14.5px; line-height: 1.5; }
+  .mw-ban .mw-tent { position: absolute; right: 14px; top: 10px; font-size: 64px; opacity: .9; transform: rotate(8deg); animation: chcFloat 7s ease-in-out infinite; }
+  @media (max-width: 560px){ .mw-ban .mw-tent { font-size: 44px; opacity: .45; } }
+  .mw-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-bottom: 14px; }
+  .mw-info div { padding: 12px 14px; border-radius: 16px; background: var(--bg-soft); border: 1px solid var(--line); font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+  .mw-info b { display: block; color: var(--fg); font-size: 14px; margin-bottom: 4px; }
+  .mw-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .mw-bar input { flex: 1 1 200px; min-width: 0; padding: 10px 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--bg-soft); color: var(--fg); font: inherit; font-size: 14px; }
+  #mwFlt { display: flex; gap: 6px; flex-wrap: wrap; }
+  #mwFlt button { padding: 8px 13px; border-radius: 99px; border: 1px solid var(--line); background: var(--bg-soft); color: var(--muted); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  #mwFlt button[aria-pressed="true"] { background: #fff; color: #111; border-color: #fff; }
+  .mw-cnt { font-size: 12.5px; color: var(--muted); margin: 0 0 8px 4px; }
+  #mwList { display: grid; gap: 8px; }
+  .mw-h { border-radius: 18px; border: 1px solid var(--line); background: var(--bg-soft); overflow: hidden; }
+  .mw-h.open { border-color: color-mix(in srgb, var(--ac) 45%, transparent); box-shadow: 0 10px 40px -20px var(--ac); }
+  .mw-top { width: 100%; display: grid; grid-template-columns: 74px minmax(0, 1fr) auto auto 14px; align-items: center; gap: 12px; padding: 8px 14px 8px 8px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .mw-pic { position: relative; width: 74px; height: 42px; border-radius: 10px; overflow: hidden; display: grid; place-items: center; background: linear-gradient(135deg, color-mix(in srgb, var(--ac) 50%, #222), #15151b); }
+  .mw-pic b { font-size: 15px; color: #fff; } .mw-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .mw-nm b { display: block; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .mw-nm small { color: var(--muted); font-size: 12px; }
+  .mw-tg { display: flex; gap: 5px; } .mw-tg i { font-style: normal; font-size: 11.5px; font-weight: 800; padding: 3px 8px; border-radius: 99px; background: rgba(255,255,255,.07); color: var(--muted); white-space: nowrap; }
+  .mw-tg i.fr { color: #4ade80; background: rgba(74,222,128,.12); }
+  .mw-tg i.tS { color: #1a1000; background: linear-gradient(90deg, #ffd36e, #ff9d2e); } .mw-tg i.tA { color: #4ade80; background: rgba(74,222,128,.14); } .mw-tg i.tB { color: #ffc35a; background: rgba(255,195,90,.14); } .mw-tg i.tC { color: #ff7b7b; background: rgba(255,107,107,.14); }
+  .mw-bst { font-size: 12.5px; font-weight: 700; color: var(--fg); opacity: .8; white-space: nowrap; max-width: 160px; overflow: hidden; text-overflow: ellipsis; }
+  .mw-car { color: var(--muted); transition: transform .2s; } .mw-h.open .mw-car { transform: rotate(180deg); }
+  @media (max-width: 620px){ .mw-top { grid-template-columns: 60px minmax(0, 1fr) auto 12px; gap: 10px; } .mw-pic { width: 60px; height: 34px; } .mw-bst { display: none; } }
+  .mw-body { padding: 4px 14px 16px; animation: slotIn .3s cubic-bezier(.2,.8,.2,1); }
+  .mw-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--muted); margin: 2px 0 12px; } .mw-meta b { color: var(--fg); }
+  .up { color: #4ade80 !important; } .dn { color: #ff7b7b !important; }
+  .mw-b { padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); margin-bottom: 8px; }
+  .mw-b.best { border-color: color-mix(in srgb, var(--ac) 40%, transparent); background: linear-gradient(135deg, color-mix(in srgb, var(--ac) 10%, var(--bg)), var(--bg)); }
+  .mw-bh { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 10px; } .mw-bh b { font-size: 16px; } .mw-bh small { font-size: 12px; color: var(--muted); }
+  .mw-bn { font-size: 10.5px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; color: var(--ac); width: 100%; }
+  .mw-row { display: grid; grid-template-columns: 132px 1fr; gap: 8px; align-items: start; margin-top: 8px; }
+  .mw-l { font-size: 12px; font-weight: 700; color: var(--muted); padding-top: 5px; }
+  @media (max-width: 520px){ .mw-row { grid-template-columns: 1fr; gap: 4px; } .mw-l { padding-top: 0; } }
+  .mw-ch { display: flex; flex-wrap: wrap; gap: 5px; }
+  .mw-c, .mw-it { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 99px; font-size: 12.5px; font-weight: 700; background: rgba(255,255,255,.06); border: 1px solid var(--line); }
+  .mw-it { padding-left: 4px; border-radius: 8px; } .mw-it img { width: 30px; height: 22px; border-radius: 4px; object-fit: cover; } .mw-it:not(:has(img)) { padding-left: 10px; }
+  .mw-it.md { border-color: rgba(243,195,90,.35); color: #f3d68a; }
+  .mw-c.sv { color: #ffb2d0; border-color: rgba(255,79,154,.3); } .mw-c.ag { color: #c9b6ff; border-color: rgba(150,120,255,.35); }
+  .mw-sk { display: flex; flex-wrap: wrap; gap: 5px; } .mw-sk span { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 99px; background: rgba(255,255,255,.06); font-size: 12.5px; font-weight: 700; }
+  .mw-sk b { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--ac); color: #111; font-size: 11px; }
+  .mw-tips { margin: 12px 0 0; padding-left: 18px; color: #cfcfda; font-size: 13.5px; line-height: 1.5; } .mw-tips li { margin: 3px 0; }
+  .mw-empty { color: var(--muted); text-align: center; padding: 20px; }
+  .mw-src { margin-top: 14px; font-size: 12px; color: var(--muted-2); line-height: 1.5; } .mw-src a { color: var(--muted); }
   @keyframes chcFloat { 50% { transform: translateY(-10px) rotate(-8deg); } }
   @media (max-width: 560px){ .chc-ban-fx { opacity: .45; } }
   .chc-step { padding: 16px; border-radius: 18px; background: var(--bg-soft); border: 1px solid var(--line); margin-bottom: 10px; }
@@ -2326,6 +2376,7 @@
       <button type="button" class="tab" role="tab" data-tab="ruin" aria-selected="false" aria-label="Кто заруинил?"><span class="tab-ic">🧨</span><span class="tl">Руинер</span><span class="ts">Руин</span></button>
       <button type="button" class="tab" role="tab" data-tab="1x6" aria-selected="true"><span class="tab-ic">1×6</span><span class="tl">Dota 1x6</span><span class="ts">Сборки</span></button>
       <button type="button" class="tab" role="tab" data-tab="custom" aria-selected="false"><span class="tab-ic">🧩</span><span class="tl">Hero Chaos</span><span class="ts">CHC</span></button>
+      <button type="button" class="tab" role="tab" data-tab="midway" aria-selected="false" aria-label="Балаган безумия"><span class="tab-ic">🎪</span><span class="tl">Балаган</span><span class="ts">PvE</span></button>
       <button type="button" class="tab tab-more" id="tabMore" aria-haspopup="true" aria-expanded="false" aria-selected="false"><span class="tab-ic">⋯</span><span class="tl">Ещё</span><span class="ts">Ещё</span><span class="tab-car" aria-hidden="true">▾</span></button>
       <i class="tab-ink" id="tabInk"></i>
     </div>
@@ -2459,10 +2510,27 @@
       </div>
     </section>
   </div>
+  <div class="tabpane" data-pane="midway" role="tabpanel" hidden>
+    <section class="section first" translate="no" lang="ru">
+      <div class="mw-ban"><span class="mw-tent" aria-hidden="true">🎪</span>
+        <small>Тёмный карнавал · PvE-режим</small><h2>Балаган <span>безумия</span></h2>
+        <p>Лучшие билды на всех 31 героя Midway of Madness: какие примочки ставить, стартовый сувенир, предметы, порядок прокачки и что качать за шестерёнки. Нажми на героя.</p></div>
+      <div class="mw-info">
+        <div><b>⚙ Шестерёнки — с чего начать</b>Первые 6 очков — в «Мощь» до «Стартовой примочки». Дальше стрелкам — «Атака» до дальности атаки, магам (Dark Seer, Timbersaw, CM) — «Заклинания», остальным — «Ресурсы» до «Дополнительной жизни».</div>
+        <div><b>👥 Состав команды</b>2 героя на урон + 2 на поддержку или танк. Сильные связки: Legion Commander + Hoodwink (бесплатные), Largo + Timbersaw, Largo + Legion Commander.</div>
+        <div><b>🛒 Первые лавки</b>Покупай части будущего ядра: предмет собирается, только когда куплены все компоненты. Почти всем стрелкам нужен Daedalus, магам — Octarine Core и Aghanim's Scepter.</div>
+      </div>
+      <div class="mw-bar"><input id="mwQ" type="search" placeholder="Поиск героя или билда…" aria-label="Поиск героя">
+        <div id="mwFlt" role="group" aria-label="Фильтр"><button type="button" data-f="all" aria-pressed="true">Все</button><button type="button" data-f="top" aria-pressed="false">Тир S</button><button type="button" data-f="free" aria-pressed="false">Бесплатные</button><button type="button" data-f="cog" aria-pressed="false">За шестерёнки</button></div></div>
+      <p class="mw-cnt">Героев: <b id="mwCnt">31</b> · отсортированы по проходимости на «Безумии»</p>
+      <div id="mwList"></div>
+      <p class="mw-src">Тир и проценты — по статистике забегов на сложности «Безумие» (battlepass.ru, данные на 16.12.2026, после патча 10 декабря). Проценты побед завышены опытными игроками, поэтому сравнивай билды между собой. <span class="mw-it md" style="padding:1px 7px;font-size:11px">золотым</span> отмечены предметы и реликвии режима.</p>
+    </section>
+  </div>
   </div>
 
   <footer class="ft"><div class="ft-b"><img src="/logo.png" alt="" width="28" height="28"><b translate="no">Blazecrest</b></div>
-    <div class="ft-c"><b>Dota 2</b><a href="/heroes">Сборки всех героев</a><a href="/chc">Custom Hero Chaos</a><a href="/dota2">Мета Dota 2</a></div>
+    <div class="ft-c"><b>Dota 2</b><a href="/heroes">Сборки всех героев</a><a href="/chc">Custom Hero Chaos</a><a href="/midway">Балаган безумия</a><a href="/dota2">Мета Dota 2</a></div>
     <div class="ft-c"><b>CS2</b><a href="/cs">Цены скинов</a><a href="/cs">Новости и матчи</a><a href="/cs">Топ команд</a></div>
     <div class="ft-c"><b>Deadlock</b><a href="/deadlock">Герои и сборки</a><a href="/deadlock">Инвайт в игру</a><a href="/deadlock">Новости</a></div></footer>
 </div>
@@ -2485,6 +2553,7 @@
   <button type="button" class="mi" data-act="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.8 2.8 0 0 1 5.4 1c0 2-2.7 2.4-2.7 4"/><circle cx="12" cy="17.3" r=".6" fill="currentColor"/></svg><span>Угадай героя</span></button>
   <button type="button" class="mi" data-act="game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="4"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r="1" fill="currentColor"/><circle cx="18" cy="14" r="1" fill="currentColor"/></svg><span>Мини-игра: арена</span><em>топ</em></button>
   <button type="button" class="mi" data-act="chc"><span style="width:21px;text-align:center">🧩</span><span>Custom Hero Chaos</span><em>new</em></button>
+  <button type="button" class="mi" data-act="midway"><span style="width:21px;text-align:center">🎪</span><span>Балаган безумия</span><em>new</em></button>
   <button type="button" class="mi" data-act="duel"><span style="width:21px;text-align:center">🃏</span><span>Дуэль 1x6</span><em>new</em></button>
   <button type="button" class="mi" data-act="lasthit"><span style="width:21px;text-align:center">🗡️</span><span>Ластхит</span></button>
   <button type="button" class="mi" data-act="invoker"><span style="width:21px;text-align:center">🔮</span><span>Инвокер</span></button>
@@ -7792,8 +7861,220 @@ const GAMES = (() => {
   return { open, market, dlMatch: id => dlMatchOpen(id), news: g => { st[g] = "news"; setTab(g); if (wired) draw(g); } };
 })();
 
+const MW_HEROES = [
+{ n: "Legion Commander", k: "legion_commander", a: "str", free: 1, p: 12.3, d: 10.4, r: "Танк / урон",
+  b: [{ t: "Gladiators, Unite!", sh: 54, dd: 4.1, core: ["Перезарядка −12%", "Урон за убитого крипа +1", "Радиус +150"], sv: "Commander's Warhorn", it: ["Daedalus", "Ristul's Devotion", "Sabatons of Mordiggian", "Satanic", "Assault Cuirass", "Spell Prism"], aug: "Outfight Them!" },
+      { t: "Moment of Courage", sh: 27, dd: -2, core: ["Доля урона от атаки +30%", "Вампиризм +15%"], sv: "Stonehall Gauntlet", it: ["Daedalus", "Satanic", "Sabatons of Mordiggian", "Ristul's Devotion", "Assault Cuirass", "Echo Sabre"], aug: "Outfight Them!" }],
+  sk: ["Overwhelming Odds", "Moment of Courage", "Press The Attack (1 очко)", "Gladiators, Unite!"], up: "Ресурсы 4 · Мощь 5 · Атака 4",
+  tip: ["Прыгай в толпу с Overwhelming Odds — скорость атаки превращается в контратаки и лечение.", "Ставь Gladiators, Unite! там, где будет много убийств: каждое лечит союзников и даёт постоянный урон.", "Battle Fury дешёвая: Broadsword и Perseverance часто есть в первых лавках."] },
+{ n: "Snapfire", k: "snapfire", a: "uni", p: 7.5, d: 8.5, r: "Урон с дальней",
+  b: [{ t: "Lil' Shredder", sh: 88, dd: 1.6, core: ["Число атак +2", "Перезарядка −12%", "Базовый урон +30"], sv: "Spread Shooter", it: ["Daedalus", "Satanic", "Ballista", "Hydra's Breath", "Treads of Ermacor"], aug: "Boomstick" }],
+  sk: ["Scatterblast", "Lil' Shredder", "Firesnap Cookie (1 очко)", "Mortimer Kisses"], up: "Ресурсы 4 · Атака 5 · Мощь 4",
+  tip: ["Почти все берут Lil' Shredder — другие билды заметно слабее.", "В первых лавках бери Gloves of Haste и Mithril Hammer под Maelstrom."] },
+{ n: "Marci", k: "marci", a: "uni", p: 2.7, d: 7.9, r: "Ближний урон",
+  b: [{ t: "Bodyguard", sh: 30, dd: 2.6, core: ["Урон атак от базового +12%", "Вампиризм +12%", "Барьер +90"], sv: "Royal Escort Sash", it: ["Daedalus", "Aghanim's Scepter", "Sabatons of Mordiggian", "Satanic", "Ristul's Devotion"], aug: "Special Delivery" },
+      { t: "Unleash", sh: 55, dd: 0.1, core: ["Длительность +3", "Перезарядка −12%", "Радиус пульсации +75"], sv: "Tempest Wraps", it: ["Daedalus", "Aghanim's Scepter", "Sabatons of Mordiggian", "Satanic", "Ristul's Devotion"], aug: "Special Delivery" }],
+  sk: ["Dispose", "Bodyguard", "Rebound (1 очко)", "Unleash"], up: "Ресурсы 4 · Атака 5 · Мощь 4",
+  tip: ["Tempest Wraps открывает Unleash с 1 уровня, а каждый удар пульсации сокращает остальные перезарядки.", "Daedalus почти обязателен: он есть у подавляющего большинства победивших Марси."] },
+{ n: "Oracle", k: "oracle", a: "int", p: 1.1, d: 7.3, r: "Поддержка / лечение",
+  b: [{ t: "False Promise", sh: 41, dd: null, core: ["Перезарядка", "Длительность", "Усиление отсроченного лечения"], sv: "False Prophet's Manuscripts", it: ["Octarine Core", "Spell Prism", "Wind Waker", "Guardian Greaves", "Aghanim's Scepter"], aug: "Diviner's Deck" },
+      { t: "Purifying Flames", sh: 24, dd: null, core: ["Лечение в секунду", "Перезарядка", "Урон"], sv: "Flameweaver's Spark", it: ["Octarine Core", "Wind Waker", "Aghanim's Scepter"], aug: "Diviner's Deck" }],
+  sk: ["Fortune's End", "Purifying Flames", "Fate's Edict", "False Promise"], up: "Ресурсы 4 · Мощь 4 · Заклинания 5",
+  tip: ["Один из самых сильных героев по победам, хотя его редко берут.", "Rain of Destiny (нужен Aghanim's Shard) — частое второе дополнение."] },
+{ n: "Kez", k: "kez", a: "agi", p: 2.0, d: 5.0, r: "Ближний урон",
+  b: [{ t: "Falcon Rush", sh: 36, dd: 3.1, core: ["Длительность +1,25", "Урон повторных атак +9%", "Перезарядка −12%"], sv: "Resonant Uchigatana", it: ["Daedalus", "Satanic", "Treads of Ermacor", "Trident", "Watcher's Gaze"], aug: "Kazurai Katana" },
+      { t: "Shodo Sai", sh: 22, dd: null, core: ["Критический урон +25%", "Шанс крита +4%", "Перезарядка −12%"], sv: null, it: ["Daedalus", "Satanic", "Trident", "Power Treads", "Watcher's Gaze"], aug: "Kazurai Katana" }],
+  sk: ["Echo Slash", "Kazurai Katana", "Grappling Claw (1 очко)", "Raptor Dance"], up: "Ресурсы 4 · Мощь 5 · Атака 4",
+  tip: ["Echo Slash бьёт по всей линии, поэтому урон от атаки быстро чистит толпы.", "Shodo Sai недавно усилили — билд догоняет Falcon Rush."] },
+{ n: "Windranger", k: "windrunner", a: "uni", p: 4.5, d: 3.2, r: "Урон с дальней",
+  b: [{ t: "Focus Fire", sh: 60, dd: 3.8, core: ["Перезарядка −12%", "Длительность +3", "Меньше штраф к урону +6%"], sv: "Scattering Prism", it: ["Daedalus", "Power Treads", "Hydra's Breath", "Satanic", "Ballista"], aug: "Tailwind" },
+      { t: "Windrun", sh: 21, dd: -2.4, core: ["Перезарядка −12%", "Длительность +1", "Скорость передвижения +15%"], sv: "Bladed Fletchettes", it: ["Daedalus", "Power Treads", "Hydra's Breath", "Satanic", "Mjollnir"], aug: "Tailwind" }],
+  sk: null, up: "Ресурсы 4 · Атака 5 · Мощь 4",
+  tip: ["На Focus Fire сначала уменьшай штраф к урону, потом перезарядку.", "Со Scattering Prism можно кастовать Focus Fire на себя и стрелять по многим целям.", "Команда «Удерживать позицию» останавливает атаки Focus Fire."] },
+{ n: "Dazzle", k: "dazzle", a: "uni", p: 1.9, d: 2.8, r: "Поддержка / спасение",
+  b: [{ t: "Shallow Grave", sh: 50, dd: 2.6, core: ["Перезарядка −12%", "Длительность +0,6"], sv: "Gravedigger's Cloak", it: ["Octarine Core", "Aghanim's Scepter", "Spell Prism", "Guardian Greaves", "Wind Waker"], aug: "Weave" },
+      { t: "Shadow Wave", sh: 28, dd: null, core: ["Перезарядка −12%", "Макс. целей +3", "Урон +90"], sv: "Dezun Charm", it: ["Aghanim's Scepter", "Octarine Core", "Spell Prism", "Guardian Greaves", "Wind Waker"], aug: "Weave" }],
+  sk: null, up: "Ресурсы 4 · Мощь 4 · Заклинания 5",
+  tip: ["Shallow Grave на танка в момент удара босса спасает целую попытку.", "Перезарядка — главное: бери Octarine Core как можно раньше."] },
+{ n: "Mars", k: "mars", a: "str", p: 5.5, d: 0.6, r: "Танк / контроль",
+  b: [{ t: "Arena Of Blood", sh: 61, dd: 2.7, core: ["Перезарядка −16%", "Лечение союзников +60", "Урон копья +120"], sv: "Colosseum", it: ["Aghanim's Scepter", "Ristul's Devotion", "Spell Prism", "Sabatons of Mordiggian", "Arcanist's Armor"], aug: "Dauntless" },
+      { t: "God's Rebuke", sh: 17, dd: -2.9, core: ["Критический урон +60%", "Перезарядка −12%", "Урон по героям +50"], sv: "Total Rebuke", it: ["Aghanim's Scepter", "Ristul's Devotion", "Sabatons of Mordiggian", "Spell Prism", "Arcanist's Armor"], aug: "Dauntless" }],
+  sk: null, up: "Ресурсы 4 · Мощь 4 · Атака 5",
+  tip: ["Арена лечит союзников внутри — держи бой в ней.", "Aghanim's Scepter берут почти всегда."] },
+{ n: "Muerta", k: "muerta", a: "int", p: 3.9, d: -0.7, r: "Урон с дальней",
+  b: [{ t: "Gunslinger", sh: 41, dd: 2.1, core: ["Шанс +9%", "Доп. урон +16"], sv: "Veilwalker's Shroud", it: ["Daedalus", "Mjollnir", "Hydra's Breath", "Ballista", "Power Treads"], aug: "Supernatural" },
+      { t: "Pierce the Veil", sh: 35, dd: 1.1, core: ["Перезарядка −12%", "Базовый урон +9%", "Длительность +0,75"], sv: "Veilwalker's Shroud", it: ["Daedalus", "Hydra's Breath", "Mjollnir", "Ballista", "Power Treads"], aug: "Supernatural" }],
+  sk: ["Dead Shot", "Gunslinger", "The Calling (1 очко)", "Pierce the Veil"], up: "Ресурсы 4 · Мощь 5 · Атака 4",
+  tip: ["Первые лавки: Gloves of Haste + Mithril Hammer → Maelstrom → Mjollnir.", "Octarine Core сокращает перезарядку Pierce the Veil и Dead Shot.", "Сувенир Deadeye Flintlocks усилили вдвое 14 декабря."] },
+{ n: "Mirana", k: "mirana", a: "agi", p: 1.6, d: -0.8, r: "Урон с дальней",
+  b: [{ t: "Solar Flare", sh: 50, dd: null, core: ["Макс. скорость атаки +30", "Перезарядка −12%", "Длительность +2"], sv: "Sunburst Quiver", it: ["Daedalus", "Hydra's Breath", "Treads of Ermacor", "Mjollnir", "Ballista"], aug: "Celestial Quiver" }],
+  sk: ["Starstorm", "Sacred Arrow", "Leap (1 очко)", "Solar Flare"], up: "Ресурсы 4 · Атака 5 · Мощь 4",
+  tip: ["Sacred Arrow наносит двойной урон капитанам и боссам — против боссов бери Moonlit Fletching.", "Данных пока мало, билд — ориентир."] },
+{ n: "Timbersaw", k: "shredder", a: "str", free: 1, p: 3.4, d: -1.3, r: "Маг-танк",
+  b: [{ t: "Chakram", sh: 53, dd: 4.1, core: ["Моментальный урон +160", "Радиус +75"], sv: "Warped Saw", it: ["Kaya and Sange", "Guardian Greaves", "Wind Waker", "Octarine Core", "Aghanim's Scepter"], aug: "Exposure Therapy" },
+      { t: "Whirling Death", sh: 21, dd: -4.3, core: ["Перезарядка −12%", "Урон +120", "Радиус +75"], sv: "Warped Saw", it: ["Kaya and Sange", "Octarine Core", "Guardian Greaves", "Aghanim's Scepter", "Spell Prism"], aug: "Exposure Therapy" }],
+  sk: ["Whirling Death", "Reactive Armor", "Timber Chain (1–2 очка)", "Chakram"], up: "Ресурсы 4 · Мощь 4 · Заклинания 5",
+  tip: ["Ограничивает мана: Whirling Death стоит 100 маны каждые 4 сек. Бери Bloodstone и Kaya and Sange.", "Лучшая пара — с Largo."] },
+{ n: "Troll Warlord", k: "troll_warlord", a: "agi", p: 5.6, d: -1.4, r: "Ближний урон",
+  b: [{ t: "Battle Trance", sh: 19, dd: 4.1, core: ["Перезарядка −12%", "Скорость атаки +20", "Вампиризм +9%"], sv: "Hypnotic Salts", it: ["Daedalus", "Satanic", "Sabatons of Mordiggian", "Watcher's Gaze", "Mjollnir"], aug: "Battle Stance" },
+      { t: "Whirling Axes", sh: 52, dd: -4.3, core: ["Перезарядка −16%", "Урон +200", "Дальность +225"], sv: "Berserker's Kit", it: ["Aghanim's Scepter", "Spell Prism", "Ristul's Devotion", "Daedalus", "Treads of Ermacor"], aug: "Battle Stance" }],
+  sk: ["Whirling Axes (Melee)", "Fervor", "Berserker's Rage", "Battle Trance"], up: "Ресурсы 4 · Атака 5 · Мощь 4",
+  tip: ["Самый популярный билд — топоры, но по победам лучше Battle Trance через атаку.", "Rage Band — хороший первый сувенир: закрывает слабость против мелочи."] },
+{ n: "Sniper", k: "sniper", a: "agi", p: 7.8, d: -1.9, r: "Урон с дальней",
+  b: [{ t: "Headshot", sh: 32, dd: 0.7, core: ["Урон Headshot +45", "Шанс Headshot +6%"], sv: "Training Scope", it: ["Daedalus", "Hydra's Breath", "Treads of Ermacor", "Satanic", "Mjollnir", "Ballista"], aug: "Keen Scope" },
+      { t: "Take Aim", sh: 31, dd: 0.8, core: ["Дальность атаки +100", "Длительность +2"], sv: "Drum Magazine", it: ["Daedalus", "Hydra's Breath", "Treads of Ermacor", "Satanic", "Ballista"], aug: "Keen Scope" }],
+  sk: ["Shrapnel", "Headshot", "Take Aim", "Assassinate"], up: "Ресурсы 4 · Атака 5 · Мощь 4",
+  tip: ["Take Aim при активации делает Headshot гарантированным на 4 сек.", "Первые лавки: Blade of Alacrity + Belt of Strength (Dragon Lance) или Gloves of Haste + Mithril Hammer (Maelstrom)."] },
+{ n: "Arc Warden", k: "arc_warden", a: "uni", p: 1.1, d: -1.9, r: "Урон с дальней",
+  b: [{ t: "Spark Wraith", sh: 29, dd: null, core: ["Урон +150", "Радиус духа +90", "Перезарядка −12%"], sv: "Blastfire Wraith", it: ["Power Treads", "Daedalus", "Hydra's Breath", "Mjollnir", "Trident"], aug: "Runic Infusion" },
+      { t: "Magnetic Field", sh: 28, dd: null, core: ["Скорость атаки +40", "Радиус +75", "Перезарядка −12%"], sv: "Double Bubble", it: ["Power Treads", "Daedalus", "Hydra's Breath", "Mjollnir", "Satanic"], aug: "Runic Infusion" }],
+  sk: ["Spark Wraith", "Magnetic Field", "Flux", "Tempest Double"], up: "Ресурсы 4 · Атака 5 · Мощь 4",
+  tip: ["Три билда почти равны по популярности — Tempest Double тоже рабочий.", "Данных по победам пока мало."] },
+{ n: "Venomancer", k: "venomancer", a: "uni", p: 1.9, d: -2.6, r: "Маг / зачистка",
+  b: [{ t: "Noxious Plague", sh: 32, dd: 1.2, core: ["Перезарядка −12%", "Начальный урон +135"], sv: "Spiteblood Gland", it: ["Aghanim's Scepter", "Octarine Core", "Boots of Bearing", "Wind Waker", "Spell Prism"], aug: "Poison Sting" },
+      { t: "Snakekiss", sh: 30, dd: 0.9, core: ["Длительность +2", "Скорость передвижения +8%", "Начальное лечение +25"], sv: "Serpent Locket", it: ["Octarine Core", "Aghanim's Scepter", "Trident", "Wind Waker", "Boots of Bearing"], aug: "Poison Sting" }],
+  sk: ["Venomous Gale", "Plague Ward", "Snakekiss (1 очко)", "Noxious Plague"], up: "Ресурсы 4 · Мощь 4 · Заклинания 5",
+  tip: ["Урон по времени быстро плавит плотные волны крипов.", "Предмет собирается только из всех частей — начинай с компонентов в первых лавках."] },
+{ n: "Largo", k: "largo", a: "str", p: 0.9, d: -2.9, r: "Поддержка / маг",
+  b: [{ t: "Frogstomp", sh: 21, dd: null, core: ["Урон за притоп", "Радиус", "Перезарядка"], sv: "Stomping Metronome", it: ["Aghanim's Scepter", "Kaya and Sange", "Ristul's Devotion", "Guardian Greaves", "Bloodstone"], aug: "Encore" },
+      { t: "Croak of Genius", sh: 21, dd: null, core: ["Меньше расход маны", "Урон эха"], sv: "Stomping Metronome", it: ["Aghanim's Scepter", "Kaya and Sange", "Ristul's Devotion", "Guardian Greaves", "Octarine Core"], aug: "Encore" }],
+  sk: ["Frogstomp", "Croak of Genius", "Catchy Lick", "Amphibian Rhapsody"], up: "Ресурсы 4 · Мощь 4 · Заклинания 5",
+  tip: ["Лучший саппорт режима в паре с Timbersaw или Legion Commander.", "Сам по себе редко тащит забег — бери в команду с сильным уроном."] },
+{ n: "Kunkka", k: "kunkka", a: "str", free: 1, p: 4.3, d: -3.9, r: "Урон / контроль",
+  b: [{ t: "Ghostship", sh: 37, dd: 4.9, core: ["Перезарядка −16%", "Урон +240", "Ширина +75"], sv: "Captain's Wheel", it: ["Aghanim's Scepter", "Octarine Core", "Spell Prism", "Ristul's Devotion", "Sabatons of Mordiggian"], aug: "Admiral's Rum" },
+      { t: "Tidebringer", sh: 30, dd: -2.2, core: ["Доп. урон +70", "Перезарядка −12%", "Дальность прорубания +150"], sv: "Claddish Cutlass", it: ["Daedalus", "Sabatons of Mordiggian", "Ristul's Devotion", "Aghanim's Scepter", "Echo Sabre"], aug: "Admiral's Rum" }],
+  sk: ["Tidebringer", "Torrent", "X Marks the Spot (1 очко)", "Ghostship"], up: "Ресурсы 4 · Мощь 5 · Атака 4",
+  tip: ["Ghostship-билд заметно сильнее Tidebringer.", "Всё, что даёт урон атаки, усиливает и прорубание Tidebringer."] },
+{ n: "Hoodwink", k: "hoodwink", a: "agi", free: 1, p: 3.1, d: -3.7, r: "Урон с дальней",
+  b: [{ t: "Acorn Shot", sh: 54, dd: 2.2, core: ["Базовый урон +90", "Отскоков +2", "Перезарядка −12%"], sv: "Seed Repeater", it: ["Daedalus", "Hydra's Breath", "Treads of Ermacor", "Mjollnir", "Butterfly"], aug: "Mistwoods Wayfarer" },
+      { t: "Scurry", sh: 22, dd: 1.5, core: ["Длительность +2", "Скорость передвижения +12%"], sv: "Conifer Caltrops", it: ["Daedalus", "Hydra's Breath", "Mjollnir", "Treads of Ermacor", "Watcher's Gaze"], aug: "Mistwoods Wayfarer" }],
+  sk: ["Acorn Shot", "Bushwhack", "Scurry (1 очко)", "Sharpshooter"], up: "Ресурсы 4 · Атака 5 · Мощь 4",
+  tip: ["Legion Commander + Hoodwink — лучшая связка из бесплатных героев.", "Первые лавки: Gloves of Haste, Band of Elvenskin, Power Treads."] },
+{ n: "Dawnbreaker", k: "dawnbreaker", a: "str", p: 2.4, d: -4.3, r: "Ближний урон / лечение",
+  b: [{ t: "Luminosity", sh: 42, dd: 3.7, core: ["Критический урон +30%", "Лечение от удара по герою +8%"], sv: "Solar Battery", it: ["Daedalus", "Sabatons of Mordiggian", "Echo Sabre", "Satanic", "Assault Cuirass"], aug: null },
+      { t: "Starbreaker", sh: 21, dd: null, core: ["Перезарядка −12%", "Урон от удара +60", "Радиус удара +60"], sv: "Sunward Armor", it: ["Sabatons of Mordiggian", "Daedalus", "Ristul's Devotion", "Watcher's Gaze", "Satanic"], aug: null }],
+  sk: null, up: "Ресурсы 4 · Атака 5 · Мощь 4",
+  tip: ["Solar Battery позволяет включать Luminosity за 75 маны раз в 15 сек.", "Echo Sabre даёт двойной удар — быстрее заряжает Luminosity."] },
+{ n: "Axe", k: "axe", a: "str", p: 3.5, d: -4.4, r: "Танк",
+  b: [{ t: "Counter Helix", sh: 57, dd: 4.3, core: ["Урон +70", "Радиус +75"], sv: "Raging Rotor", it: ["Aghanim's Scepter", "Ristul's Devotion", "Sabatons of Mordiggian", "Arcanist's Armor", "Wind Waker"], aug: "One Man Army" },
+      { t: "Battle Hunger", sh: 16, dd: null, core: ["Вампиризм +5%", "Длительность +3", "Перезарядка −12%"], sv: "Raging Rotor", it: ["Ristul's Devotion", "Aghanim's Scepter", "Arcanist's Armor", "Sabatons of Mordiggian", "Vermillion Robe"], aug: "One Man Army" }],
+  sk: ["Counter Helix", "Berserker's Call", "Battle Hunger (1 очко)", "Culling Blade"], up: "Ресурсы 4 · Мощь 4 · Заклинания 5",
+  tip: ["Axe держит удары и бьёт всех вокруг — броня и урон по площади важнее всего.", "Berserker's Call стягивает толпу на себя — команда бьёт по одной точке."] },
+{ n: "Dark Seer", k: "dark_seer", a: "int", free: 1, p: 1.6, d: -4.5, r: "Поддержка / контроль",
+  b: [{ t: "Wall of Replica", sh: 22, dd: 0.6, core: ["Урон копий +15", "Перезарядка −12%", "Урон +45"], sv: "Pocket Mirror", it: ["Aghanim's Scepter", "Ristul's Devotion", "Octarine Core", "Wind Waker", "Spell Prism"], aug: "Quick Wit" },
+      { t: "Ion Shell", sh: 39, dd: -1.7, core: ["Урон в секунду +36", "Перезарядка −12%", "Радиус +40"], sv: "Ishkafel's Kaleidoscope", it: ["Aghanim's Scepter", "Ristul's Devotion", "Octarine Core", "Wind Waker", "Spell Prism"], aug: "Quick Wit" }],
+  sk: ["Ion Shell", "Vacuum", "Surge (1 очко)", "Wall of Replica"], up: "Ресурсы 4 · Мощь 4 · Заклинания 5",
+  tip: ["Вешай Ion Shell на себя и союзника ближнего боя.", "Стягивай врагов Vacuum под щит и под урон Gyrocopter/Sniper."] },
+{ n: "Void Spirit", k: "void_spirit", a: "uni", p: 2.3, d: -4.6, r: "Ближний маг-урон",
+  b: [{ t: "Astral Step", sh: 40, dd: 2.4, core: ["Заряд −12%", "Урон метки +150", "Дальность +150"], sv: "Dimensional Blade", it: ["Trident", "Daedalus", "Treads of Ermacor", "Octarine Core", "Aghanim's Scepter"], aug: "Intrinsic Edge" },
+      { t: "Resonant Pulse", sh: 25, dd: null, core: ["Перезарядка −12%", "Урон +150", "Здоровье барьера +120"], sv: "Reverberating Gloves", it: ["Trident", "Daedalus", "Treads of Ermacor", "Aghanim's Scepter", "Octarine Core"], aug: "Intrinsic Edge" }],
+  sk: ["Resonant Pulse", "Dissimilate", "Aether Remnant (1 очко)", "Astral Step"], up: "Ресурсы 4 · Мощь 4 · Заклинания 5",
+  tip: ["Первые лавки: Tiara of Selemene (→ Octarine Core) и Veil of Discord (→ Bloodstone).", "Trident — главный предмет у обоих билдов."] },
+{ n: "Keeper of the Light", k: "keeper_of_the_light", a: "int", p: 1.1, d: -5.2, r: "Поддержка / мана",
+  b: [{ t: "Chakra Magic", sh: 42, dd: null, core: ["Перезарядка −12%", "Сокращение перезарядок +0,75", "Восстановление маны +150"], sv: "Wizard's Staff", it: ["Octarine Core", "Wind Waker", "Spell Prism", "Aghanim's Scepter", "Boots of Bearing"], aug: "Bright Speed" },
+      { t: "Illuminate", sh: 25, dd: null, core: ["Макс. урон +320", "Перезарядка −12%", "Расстояние +300"], sv: "Wizard's Staff", it: ["Octarine Core", "Wind Waker", "Boots of Bearing", "Aghanim's Scepter", "Spell Prism"], aug: "Bright Speed" }],
+  sk: ["Illuminate", "Chakra Magic", "Blinding Light", "Spirit Form"], up: "Ресурсы 4 · Мощь 4 · Заклинания 5",
+  tip: ["Chakra Magic сокращает перезарядки союзникам — бери в команду кастеров.", "Данных по победам пока мало."] },
+{ n: "Bex & Bogg", k: "bex_bogg", a: "int", free: 1, p: 1.2, d: -5.7, r: "Маг",
+  b: [{ t: "Cosmic Horrors", sh: 35, dd: -0.7, core: ["Макс. урон ужаса +20", "Перезарядка −12%", "Урон от попадания +120"], sv: "Bloated Bilesac", it: ["Octarine Core", "Aghanim's Scepter", "Spell Prism", "Ristul's Devotion", "Wind Waker"], aug: "The Howling Mass" },
+      { t: "Shriek of Shuggoth", sh: 32, dd: -1.3, core: ["Урон за срабатывание +18", "Перезарядка −12%", "Радиус +60"], sv: "Curse Whistle", it: ["Octarine Core", "Aghanim's Scepter", "Ristul's Devotion", "Wind Waker", "Spell Prism"], aug: "Tendril from Beyond" }],
+  sk: null, up: "Ресурсы 4 · Мощь 4 · Заклинания 5",
+  tip: ["Оба билда почти равны — выбирай по стилю.", "The Howling Mass требует Aghanim's Shard, Tendril from Beyond — Aghanim's Scepter."] },
+{ n: "Gyrocopter", k: "gyrocopter", a: "agi", free: 1, p: 3.6, d: -5.7, r: "Зачистка волн",
+  b: [{ t: "Flak Cannon", sh: 39, dd: 1.3, core: ["Доп. целей +3", "Залпов +2", "Перезарядка −12%"], sv: "Napalm Array", it: ["Daedalus", "Hydra's Breath", "Aghanim's Scepter", "Satanic", "Treads of Ermacor"], aug: "Afterburner" },
+      { t: "Call Down", sh: 26, dd: -2.8, core: ["Ударов +2", "Перезарядка −12%", "Радиус +75"], sv: "Wingman's Badge", it: ["Octarine Core", "Daedalus", "Power Treads", "Spell Prism", "Aghanim's Scepter"], aug: "Afterburner" }],
+  sk: ["Rocket Barrage", "Flak Cannon", "Homing Missile (1 очко)", "Call Down"], up: "Ресурсы 4 · Атака 5 · Мощь 4",
+  tip: ["Napalm Array: первые выстрелы Flak Cannon оставляют горящий след.", "Первые лавки: Blade of Alacrity + Belt of Strength → Dragon Lance → Hydra's Breath."] },
+{ n: "Techies", k: "techies", a: "uni", p: 1.0, d: -5.8, r: "Маг / ловушки",
+  b: [{ t: "Proximity Mines", sh: 33, dd: null, core: ["Урон +200", "Радиус взрыва +75"], sv: "Bombastic Ordnance", it: ["Octarine Core", "Aghanim's Scepter", "Spell Prism", "Wind Waker", "Guardian Greaves"], aug: "M.A.D." },
+      { t: "Sticky Bomb", sh: 28, dd: null, core: ["Урон +200", "Перезарядка −12%", "Радиус приклеивания +75"], sv: "Cluster Charge", it: ["Octarine Core", "Trident", "Spell Prism", "Wind Waker", "Force Boots"], aug: "M.A.D." }],
+  sk: ["Sticky Bomb", "Blast Off!", "Reactive Tazer (1 очко)", "Proximity Mines"], up: "Ресурсы 4 · Мощь 4 · Заклинания 5",
+  tip: ["Ставь мины на пути волн заранее, до их выхода.", "Данных по победам пока мало."] },
+{ n: "Ursa", k: "ursa", a: "agi", p: 1.7, d: -6.3, r: "Убийца боссов",
+  b: [{ t: "Fury Swipes", sh: 46, dd: 2.0, core: ["Макс. эффектов +3", "Урон за атаку +10", "Время сброса +1,5"], sv: "Bear Scout's Sash", it: ["Daedalus", "Satanic", "Treads of Ermacor", "Aghanim's Scepter", "Echo Sabre"], aug: "Maul" },
+      { t: "Enrage", sh: 24, dd: null, core: ["Перезарядка −12%", "Длительность +0,9", "Снижение урона +3%"], sv: "Rampage Paws", it: ["Daedalus", "Aghanim's Scepter", "Satanic", "Treads of Ermacor", "Spell Prism"], aug: "Maul" }],
+  sk: null, up: "Ресурсы 4 · Атака 5 · Мощь 4",
+  tip: ["Fury Swipes на максимуме теперь копится до 8 раз (раньше 6) — герой стал сильнее против боссов."] },
+{ n: "Lina", k: "lina", a: "int", free: 1, p: 5.2, d: -6.7, r: "Урон / маг",
+  b: [{ t: "Fiery Soul", sh: 32, dd: 4.1, core: ["Макс. эффектов +2", "Скорость атаки +6"], sv: "Smoldering Soul", it: ["Daedalus", "Hydra's Breath", "Satanic", "Power Treads", "Mjollnir"], aug: "Slow Burn" },
+      { t: "Laguna Blade", sh: 27, dd: -1.8, core: ["Перезарядка −12%", "Урон +300"], sv: "Splintered Bolt", it: ["Octarine Core", "Aghanim's Scepter", "Yasha and Kaya", "Spell Prism", "Power Treads"], aug: "Slow Burn" }],
+  sk: ["Dragon Slave", "Fiery Soul", "Light Strike Array (1 очко)", "Laguna Blade"], up: "Ресурсы 4 · Мощь 5 · Атака 4",
+  tip: ["Лину лучше играть через атаку (Fiery Soul), а не через Laguna Blade.", "Первые лавки: Gloves of Haste и Mithril Hammer."] },
+{ n: "Invoker", k: "invoker", a: "int", p: 1.7, d: -9.2, r: "Маг",
+  b: [{ t: "Через заклинания", sh: null, dd: null, core: ["Перезарядка", "Урон основных заклинаний"], sv: null, it: ["Octarine Core", "Aghanim's Scepter", "Spell Prism", "Wind Waker", "Boots of Bearing"], aug: null, gen: 1 }],
+  sk: null, up: "Ресурсы 4 · Мощь 4 · Заклинания 5",
+  tip: ["После исправления бага с невидимостью (боссы видят в радиусе 3500) Invoker — один из слабейших героев режима.", "Отдельной статистики по билдам пока нет — здесь общий билд мага режима."] },
+{ n: "Crystal Maiden", k: "crystal_maiden", a: "int", free: 1, p: 1.7, d: -9.5, r: "Маг / поддержка",
+  b: [{ t: "Freezing Field", sh: 46, dd: -0.6, core: ["Урон от взрыва +90", "Перезарядка −12%", "Радиус +100"], sv: "Arctic Coat", it: ["Aghanim's Scepter", "Octarine Core", "Wind Waker", "Boots of Bearing", "Spell Prism"], aug: "Glacial Guard" },
+      { t: "Crystal Nova", sh: 23, dd: null, core: ["Урон +150", "Перезарядка −12%", "Радиус +75"], sv: "Frosty Locket", it: ["Aghanim's Scepter", "Octarine Core", "Boots of Bearing", "Wind Waker", "Spell Prism"], aug: "Glacial Guard" }],
+  sk: ["Crystal Nova", "Frostbite", "Arcane Aura (1 очко)", "Freezing Field"], up: "Ресурсы 4 · Мощь 4 · Заклинания 5",
+  tip: ["Возьми Black King Bar пораньше — Freezing Field прерывается контролем.", "Весь урон от заклинаний, поэтому перезарядка важнее всего."] },
+{ n: "Spirit Breaker", k: "spirit_breaker", a: "str", p: 1.7, d: -13.4, r: "Ближний урон",
+  b: [{ t: "Charge of Darkness", sh: 45, dd: 1.4, core: ["Перезарядка −12%", "Скорость разбега +150"], sv: "Frenzied Whistle", it: ["Aghanim's Scepter", "Octarine Core", "Phase Boots", "Trident", "Wind Waker"], aug: "Empowering Haste" },
+      { t: "Greater Bash", sh: 26, dd: -2.6, core: ["Урон от скорости +9%", "Урон по иммунным +15%", "Шанс оглушения +3%"], sv: "Frenzied Whistle", it: ["Aghanim's Scepter", "Phase Boots", "Trident", "Octarine Core", "Ristul's Devotion"], aug: "Empowering Haste" }],
+  sk: null, up: "Ресурсы 4 · Атака 5 · Мощь 4",
+  tip: ["Сейчас самый слабый герой режима — бери только для фана.", "Сувенир Heavy Dice теперь лечит от Greater Bash."] }
+];
+/* ---------- Балаган безумия (Midway of Madness): лучшие билды героев ---------- */
+const MIDWAY = (() => {
+  const CDN = "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react";
+  const ITEM = { "Daedalus": "greater_crit", "Satanic": "satanic", "Mjollnir": "mjollnir", "Aghanim's Scepter": "ultimate_scepter", "Octarine Core": "octarine_core",
+    "Assault Cuirass": "assault", "Echo Sabre": "echo_sabre", "Butterfly": "butterfly", "Wind Waker": "wind_waker", "Guardian Greaves": "guardian_greaves",
+    "Boots of Bearing": "boots_of_bearing", "Kaya and Sange": "kaya_and_sange", "Yasha and Kaya": "yasha_and_kaya", "Power Treads": "power_treads",
+    "Phase Boots": "phase_boots", "Bloodstone": "bloodstone", "Force Boots": "force_boots" };
+  // реликвии и предметы режима (нет в обычной Dota 2)
+  const MODE = ["Ristul's Devotion", "Sabatons of Mordiggian", "Treads of Ermacor", "Hydra's Breath", "Spell Prism", "Ballista", "Watcher's Gaze", "Trident", "Arcanist's Armor", "Vermillion Robe"];
+  const ATTR = { str: ["Сила", "#ff6b5a"], agi: ["Ловкость", "#4ade80"], int: ["Интеллект", "#5ab8ff"], uni: ["Универсал", "#c79bff"] };
+  const tier = d => d >= 5 ? "S" : d >= -2 ? "A" : d >= -5 ? "B" : "C";
+  const TIER = { S: "Сильнее всех", A: "Хороший выбор", B: "Средне", C: "Слабее" };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const sgn = v => (v > 0 ? "+" : v < 0 ? "−" : "±") + String(Math.abs(v)).replace(".", ",");
+  let wired = false, flt = "all", q = "", openK = null;
+  const pic = h => `<span class="mw-pic"><img alt="" loading="lazy" src="${CDN}/heroes/${h.k}.png" onerror="this.remove()"><b>${esc(h.n.split(/[ &]+/).map(w => w[0]).join("").slice(0, 2))}</b></span>`;
+  const item = n => { const ic = ITEM[n]; return `<span class="mw-it${MODE.includes(n) ? " md" : ""}">${ic ? `<img alt="" loading="lazy" src="${CDN}/items/${ic}.png" onerror="this.remove()">` : ""}${esc(n)}</span>`; };
+  const build = (b, i) => `<div class="mw-b${i ? "" : " best"}">
+      <div class="mw-bh"><span class="mw-bn">${i ? "Альтернатива" : "Лучший билд"}</span><b>${b.gen ? esc(b.t) : "через " + esc(b.t)}</b>
+        ${b.sh != null ? `<small>${b.sh}% забегов</small>` : ""}${b.dd != null ? `<small class="${b.dd >= 0 ? "up" : "dn"}">${sgn(b.dd)} п.п. к среднему по герою</small>` : b.gen ? `<small>общий билд</small>` : `<small>мало данных о победах</small>`}</div>
+      <div class="mw-row"><span class="mw-l">Примочки</span><div class="mw-ch">${b.core.map(c => `<span class="mw-c">${esc(c)}</span>`).join("")}</div></div>
+      ${b.sv ? `<div class="mw-row"><span class="mw-l">Стартовый сувенир</span><div class="mw-ch"><span class="mw-c sv">🎁 ${esc(b.sv)}</span></div></div>` : ""}
+      <div class="mw-row"><span class="mw-l">Предметы</span><div class="mw-ch">${b.it.map(item).join("")}</div></div>
+      ${b.aug ? `<div class="mw-row"><span class="mw-l">Дополнение</span><div class="mw-ch"><span class="mw-c ag">✦ ${esc(b.aug)}</span></div></div>` : ""}
+    </div>`;
+  const card = h => { const t = tier(h.d), A = ATTR[h.a], on = openK === h.k;
+    return `<article class="mw-h${on ? " open" : ""}" data-k="${h.k}" style="--ac:${A[1]}">
+      <button type="button" class="mw-top" aria-expanded="${on}">${pic(h)}
+        <span class="mw-nm"><b>${esc(h.n)}</b><small>${A[0]} · ${esc(h.r)}</small></span>
+        <span class="mw-tg">${h.free ? `<i class="fr">Бесплатно</i>` : `<i>⚙ 100</i>`}<i class="t${t}" title="${TIER[t]}">${t}</i></span>
+        <span class="mw-bst">${esc(h.b[0].t)}</span><span class="mw-car" aria-hidden="true">▾</span></button>
+      ${on ? `<div class="mw-body">
+        <div class="mw-meta"><span>Пик <b>${String(h.p).replace(".", ",")}%</b></span><span>Проходимость <b class="${h.d >= 0 ? "up" : "dn"}">${sgn(h.d)} п.п.</b> к среднему по режиму</span><span>Тир <b>${t}</b> — ${TIER[t].toLowerCase()}</span></div>
+        ${h.b.map(build).join("")}
+        ${h.sk ? `<div class="mw-row"><span class="mw-l">Прокачка</span><div class="mw-sk">${h.sk.map((s, i) => `<span><b>${i + 1}</b>${esc(s)}</span>`).join("")}</div></div>` : ""}
+        <div class="mw-row"><span class="mw-l">Шестерёнки (20 очков)</span><div class="mw-ch"><span class="mw-c up">⚙ ${esc(h.up)}</span></div></div>
+        <ul class="mw-tips">${h.tip.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      </div>` : ""}
+    </article>`; };
+  function draw(){
+    const box = document.getElementById("mwList"); if (!box) return;
+    const ql = q.trim().toLowerCase();
+    const L = MW_HEROES.slice().sort((a, b) => b.d - a.d).filter(h => (flt === "all" || (flt === "free" ? h.free : flt === "cog" ? !h.free : tier(h.d) === "S")) && (!ql || (h.n + " " + h.b.map(b => b.t).join(" ")).toLowerCase().includes(ql)));
+    box.innerHTML = L.length ? L.map(card).join("") : `<p class="mw-empty">Никого не нашли — попробуй другое имя.</p>`;
+    document.getElementById("mwCnt").textContent = L.length;
+  }
+  function open(){
+    if (wired) return; wired = true;
+    document.querySelectorAll("#mwFlt button").forEach(b => b.onclick = () => { flt = b.dataset.f; document.querySelectorAll("#mwFlt button").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); });
+    document.getElementById("mwQ").addEventListener("input", e => { q = e.target.value; draw(); });
+    document.getElementById("mwList").addEventListener("click", e => { const t = e.target.closest(".mw-top"); if (!t) return;
+      const k = t.parentElement.dataset.k; openK = openK === k ? null : k; draw();
+      const el = document.querySelector(`.mw-h[data-k="${k}"]`); if (openK && el && el.getBoundingClientRect().top < 70) el.scrollIntoView({ block: "start", behavior: REDUCED ? "auto" : "smooth" }); });
+    const hs = new URLSearchParams(location.search).get("mw"); if (hs && MW_HEROES.some(h => h.k === hs)) openK = hs;
+    draw();
+  }
+  return { open };
+})();
 /* ---------- вкладки ---------- */
-const TABS = ["dota", "grids", "news", "ladder", "1x6", "custom", "ruin", "games", "feed", "rating", "cs", "deadlock"];
+const TABS = ["dota", "grids", "news", "ladder", "1x6", "custom", "midway", "ruin", "games", "feed", "rating", "cs", "deadlock"];
 let curTab = "1x6", lastDota = "dota";
 function inkTo(btn, instant){ const ink = document.getElementById("tabInk"), bar = btn.parentElement; if (!ink) return;
   if (instant){ ink.style.transition = "none"; requestAnimationFrame(() => ink.style.transition = ""); }
@@ -7810,6 +8091,7 @@ function setTab(name, opts){ if (window.__onlTrack) window.__onlTrack();
   if (name === "dota") D2.open();
   if (name === "grids" && typeof GRIDS !== "undefined") GRIDS.open();
   if (name === "custom") CHC.open();
+  if (name === "midway") MIDWAY.open();
   if (name === "ruin" && typeof RUIN !== "undefined") RUIN.open();
   if (name === "news") NEWS.open();
   if (name === "ladder") LADDER.open();
@@ -7871,7 +8153,7 @@ const ACTS = {
   search(){ goBuilds(); setTimeout(() => document.getElementById("q").focus({preventScroll: true}), 450); },
   fav(){ setFilter(true, false); goBuilds(); },
   arc(){ setFilter(false, true); goBuilds(); },
-  news(){ NEWS.go(); }, newsCs(){ GAMES.news("cs"); }, newsDl(){ GAMES.news("deadlock"); }, profile(){ PROF.open(); }, feed(){ openFeed(); }, roll(){ roulette(); }, broll(){ buildRoulette(); }, quiz(){ quiz(); }, game(){ GAME.open(); }, duel(){ DUEL.open(); }, lasthit(){ MINI.lasthit(); }, invoker(){ MINI.invoker(); }, premium(){ PROF.premium(); }, chc(){ setTab("custom"); }, support(){ PROF.support(); }, settings(){ PROF.settings(); }, install(){ installApp(); }, shareSite(){ shareLink(SITE_URL + "/", "Blazecrest", "Сборки Dota 1x6, билды Custom Hero Chaos, мета Dota 2 и мини-игры"); }
+  news(){ NEWS.go(); }, newsCs(){ GAMES.news("cs"); }, newsDl(){ GAMES.news("deadlock"); }, profile(){ PROF.open(); }, feed(){ openFeed(); }, roll(){ roulette(); }, broll(){ buildRoulette(); }, quiz(){ quiz(); }, game(){ GAME.open(); }, duel(){ DUEL.open(); }, lasthit(){ MINI.lasthit(); }, invoker(){ MINI.invoker(); }, premium(){ PROF.premium(); }, chc(){ setTab("custom"); }, midway(){ setTab("midway"); }, support(){ PROF.support(); }, settings(){ PROF.settings(); }, install(){ installApp(); }, shareSite(){ shareLink(SITE_URL + "/", "Blazecrest", "Сборки Dota 1x6, билды Custom Hero Chaos, мета Dota 2 и мини-игры"); }
 };
 menu.querySelectorAll(".mi[data-act]").forEach(b => b.onclick = () => closeMenu(ACTS[b.dataset.act]));
 menu.querySelector(".tgmi").addEventListener("click", () => closeMenu());
