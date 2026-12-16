@@ -1145,6 +1145,21 @@
   .mw-gn { text-align: left !important; white-space: nowrap; padding: 3px 10px 3px 6px !important; position: sticky; left: 0; background: var(--bg); z-index: 1; }
   .mw-gn span { font-weight: 700; margin-left: 6px; vertical-align: middle; }
   @media (max-width: 520px){ .mw-gn span { display: none; } }
+  /* Что нового */
+  .burger.upd { position: relative; } .burger.upd::after { content: ""; position: absolute; top: 7px; right: 7px; width: 9px; height: 9px; border-radius: 50%; background: #ff4d5e; box-shadow: 0 0 0 2px var(--bg), 0 0 10px #ff4d5e; }
+  .upd-list { display: grid; gap: 10px; margin-top: 12px; text-align: left; max-height: min(64vh, 620px); overflow-y: auto; padding-right: 4px; }
+  .upd { padding: 14px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg-soft); }
+  .upd.new { border-color: rgba(255,77,94,.45); background: radial-gradient(90% 80% at 0% 0%, rgba(255,77,94,.12), transparent 60%), var(--bg-soft); }
+  .upd-h { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); } .upd-h img { width: 18px; height: 18px; border-radius: 5px; object-fit: contain; } .upd-h span { font-weight: 700; color: var(--fg); }
+  .upd-h time::before { content: "·"; margin-right: 8px; } .upd-h b { margin-left: auto; padding: 2px 8px; border-radius: 99px; background: #ff4d5e; color: #fff; font-size: 10.5px; text-transform: uppercase; letter-spacing: .6px; }
+  .upd h4 { margin: 8px 0 6px; font-size: 16px; line-height: 1.3; } .upd ul { margin: 0; padding-left: 18px; color: #cfcfda; font-size: 13.5px; line-height: 1.5; } .upd li { margin: 2px 0; }
+  @media (max-width: 600px){ .upd-list { max-height: none; overflow: visible; } }
+  .upd-go { margin-top: 10px; padding: 7px 14px; font-size: 13px; }
+  .upd-toast { position: fixed; left: 16px; bottom: 16px; z-index: 90; display: flex; align-items: center; gap: 10px; max-width: min(440px, calc(100vw - 100px)); padding: 10px 10px 10px 14px; border-radius: 18px; background: rgba(20,20,27,.96); border: 1px solid rgba(255,77,94,.4); box-shadow: 0 20px 50px -20px #000, 0 0 30px -12px #ff4d5e; transform: translateY(140%); opacity: 0; transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s; backdrop-filter: blur(10px); }
+  .upd-toast.on { transform: none; opacity: 1; }
+  .upd-tn { font-size: 22px; } .upd-tt { min-width: 0; flex: 1; } .upd-tt small { display: block; font-size: 11px; color: #ff9aa4; font-weight: 700; } .upd-tt b { display: block; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .upd-tg { flex: none; padding: 8px 12px; border-radius: 99px; border: 0; background: #fff; color: #111; font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+  .upd-tx { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(255,255,255,.08); color: var(--muted); cursor: pointer; }
   @keyframes chcFloat { 50% { transform: translateY(-10px) rotate(-8deg); } }
   @media (max-width: 560px){ .chc-ban-fx { opacity: .45; } }
   .chc-step { padding: 16px; border-radius: 18px; background: var(--bg-soft); border: 1px solid var(--line); margin-bottom: 10px; }
@@ -2553,7 +2568,7 @@
   </div>
 
   <footer class="ft"><div class="ft-b"><img src="/logo.png" alt="" width="28" height="28"><b translate="no">Blazecrest</b></div>
-    <div class="ft-c"><b>Dota 2</b><a href="/heroes">Сборки всех героев</a><a href="/chc">Custom Hero Chaos</a><a href="/midway">Балаган безумия</a><a href="/dota2">Мета Dota 2</a></div>
+    <div class="ft-c"><b>Blazecrest</b><a href="/?whatsnew" id="ftUpd">Что нового</a></div><div class="ft-c"><b>Dota 2</b><a href="/heroes">Сборки всех героев</a><a href="/chc">Custom Hero Chaos</a><a href="/midway">Балаган безумия</a><a href="/dota2">Мета Dota 2</a></div>
     <div class="ft-c"><b>CS2</b><a href="/cs">Цены скинов</a><a href="/cs">Новости и матчи</a><a href="/cs">Топ команд</a></div>
     <div class="ft-c"><b>Deadlock</b><a href="/deadlock">Герои и сборки</a><a href="/deadlock">Инвайт в игру</a><a href="/deadlock">Новости</a></div></footer>
 </div>
@@ -2562,6 +2577,7 @@
 <aside class="menu" id="menu" aria-label="Меню" aria-hidden="true" inert>
   <div class="menu-top"><span class="logo"><span class="mark lg"><img src="/logo.png" alt="" width="64" height="64"></span> Меню</span><button type="button" class="menu-x" id="menuX" aria-label="Закрыть меню">✕</button></div>
   <button type="button" class="mi mprof" data-act="profile"><span class="mpav" id="mpAv"></span><span id="mpName">Создать профиль</span><em>›</em></button>
+  <button type="button" class="mi" data-act="updates"><span style="width:21px;text-align:center">🆕</span><span>Что нового на сайте</span><em hidden></em></button>
   <div class="menu-l">Сборки</div>
   <button type="button" class="mi" data-act="all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Все герои</span><em>54</em></button>
   <button type="button" class="mi" data-act="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Поиск героя</span></button>
@@ -8106,6 +8122,63 @@ const MIDWAY = (() => {
   }
   return { open };
 })();
+/* ---------- «Что нового»: последние обновления сайта ---------- */
+// Новое обновление — добавь запись В НАЧАЛО списка (id растёт). Точка на меню и всплывашка появятся у всех, кто его ещё не видел.
+const UPDATES = [
+  { id: 14, d: "2026-12-16", g: "dota", t: "Руинер: «Игра на герое» в процентах", x: ["У каждого из 10 игроков — процент, насколько хорошо он сыграл на своём герое, и оценка от «Плохо» до «Отлично»", "Новая формула вреда: смерти за 10 минут, участие в драках, фарм для своей позиции, варды, линия к 10-й минуте", "Лучший игрок матча"], go: "ruin" },
+  { id: 13, d: "2026-12-16", g: "dota", t: "Балаган безумия: иконки и прокачка по уровням", x: ["Иконки у всех предметов, сувениров и способностей", "Сетка прокачки скиллов на 1–16 уровни у каждого героя"], go: "midway" },
+  { id: 12, d: "2026-12-16", g: "dota", t: "Новый раздел «Балаган безумия»", x: ["Лучшие билды на всех 31 героя PvE-режима: примочки, стартовый сувенир, предметы", "Тир-лист по статистике забегов на «Безумии», что качать за шестерёнки"], go: "midway" },
+  { id: 11, d: "2026-10-26", g: "site", t: "Сайт на 15 языках", x: ["Сетки, руинер, скины, новости и профиль переведены на 15 языков"] },
+  { id: 10, d: "2026-10-24", g: "cs", t: "Сеты скинов CS2", x: ["Готовые сеты в одном цвете: AK, M4, AWP, нож, перчатки и агент", "Бюджетные сеты, сортировка по цене, цены в твоей валюте"], go: "cs" },
+  { id: 9, d: "2026-10-24", g: "cs", t: "Цены скинов обновляются каждую минуту", x: ["Лучшая цена среди 6 площадок без перезагрузки страницы"], go: "cs" },
+  { id: 8, d: "2026-10-23", g: "site", t: "Стиль ника и анимированный профиль для 1x6+", x: ["12 шрифтов, эффекты, украшения вокруг ника и свой тег с иконкой", "Анимированные аватарки и баннеры"], go: "profile" },
+  { id: 7, d: "2026-10-23", g: "cs", t: "Матчи CS2 и Deadlock", x: ["CS2: лайв, ближайшие игры и результаты, карты и статистика игроков", "Deadlock: лайв-игры и матчи хай-ранга с графиком душ"], go: "cs" },
+  { id: 6, d: "2026-10-23", g: "site", t: "Новости из Telegram для трёх игр", x: ["Dota 2, CS2 и Deadlock — без рекламы, обновляются сами"], go: "news" },
+  { id: 5, d: "2026-10-23", g: "site", t: "Вход через Steam и Telegram", x: ["Вход через Steam и через Telegram-бота без номера телефона"], go: "profile" },
+  { id: 4, d: "2026-10-23", g: "dota", t: "«Кто заруинил?» — разбор матча", x: ["Вставь номер проигранного матча — сайт покажет, кто сильнее всех потянул команду вниз", "Слоты и тайминги предметов каждого игрока"], go: "ruin" },
+  { id: 3, d: "2026-10-23", g: "site", t: "Сайт теперь называется Blazecrest", x: ["Новый адрес — blazecrest.vercel.app, старые ссылки работают"] },
+  { id: 2, d: "2026-10-22", g: "site", t: "CS2 и Deadlock на сайте", x: ["Выбор игры на главной", "CS2: сравнение цен скинов на 6 площадках", "Deadlock: герои и сборки по статистике"], go: "cs" },
+  { id: 1, d: "2026-10-22", g: "dota", t: "Топ MMR: статистика любого игрока", x: ["Нажми на игрока в рейтинге — откроется его статистика"], go: "ladder" }
+];
+const WHATSNEW = (() => {
+  const G = { dota: ["Dota 2", "/games/dota.png"], cs: ["CS2", "/games/cs.png"], deadlock: ["Deadlock", "/games/deadlock.png"], site: ["Сайт", "/favicon.png"] };
+  const GO = { midway: () => setTab("midway"), ruin: () => setTab("ruin"), cs: () => setTab("cs"), deadlock: () => setTab("deadlock"), ladder: () => setTab("ladder"), news: () => NEWS.go(), profile: () => PROF.open() };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const MON = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+  const day = s => { const [y, m, d] = s.split("-").map(Number); return `${d} ${MON[m - 1]}${y !== new Date().getFullYear() ? " " + y : ""}`; };
+  const top = UPDATES[0].id;
+  let seen = 0; try { seen = +localStorage.getItem("ub-upd") || 0; } catch(e) {}
+  const fresh = () => UPDATES.filter(u => u.id > seen).length;
+  function mark(){ const n = fresh();
+    document.getElementById("burger").classList.toggle("upd", n > 0);
+    const b = document.querySelector('.mi[data-act="updates"] em'); if (b){ b.hidden = !n; b.textContent = n; } }
+  function setSeen(){ seen = top; try { localStorage.setItem("ub-upd", String(top)); } catch(e) {} mark(); const t = document.getElementById("updToast"); if (t) t.remove(); }
+  function open(){
+    const was = seen, g = openPanel(`<h3>Что нового</h3><p class="lead">Последние обновления Blazecrest</p><div class="upd-list" translate="no" lang="ru">${UPDATES.map(u => `<article class="upd${u.id > was ? " new" : ""}">
+        <div class="upd-h"><img alt="" src="${G[u.g][1]}"><span>${G[u.g][0]}</span><time datetime="${u.d}">${day(u.d)}</time>${u.id > was ? `<b>новое</b>` : ""}</div>
+        <h4>${esc(u.t)}</h4><ul>${u.x.map(x => `<li>${esc(x)}</li>`).join("")}</ul>${u.go ? `<button type="button" class="btn btn-ghost upd-go" data-go="${u.go}">Открыть →</button>` : ""}</article>`).join("")}</div>`);
+    g.classList.add("upd-game");
+    g.querySelectorAll(".upd-go").forEach(b => b.onclick = () => { closeModal(); setTimeout(GO[b.dataset.go], 60); });
+    setSeen();
+  }
+  // всплывашка о свежем обновлении — один раз, пока его не открыли или не закрыли
+  function toast(){
+    if (!fresh() || !seen && !UPDATES.length) return;
+    const u = UPDATES[0], el = document.createElement("div"); el.className = "upd-toast"; el.id = "updToast"; el.setAttribute("role", "status");
+    el.innerHTML = `<span class="upd-tn">🆕</span><span class="upd-tt"><small>Новое на сайте${fresh() > 1 ? ` · ещё ${fresh() - 1}` : ""}</small><b translate="no">${esc(u.t)}</b></span><button type="button" class="upd-tg">Смотреть</button><button type="button" class="upd-tx" aria-label="Закрыть">✕</button>`;
+    document.body.appendChild(el); requestAnimationFrame(() => el.classList.add("on"));
+    el.querySelector(".upd-tg").onclick = open; el.querySelector(".upd-tx").onclick = setSeen;
+  }
+  function init(){
+    // у новых посетителей не показываем всю историю как «новое» — только то, что выйдет после первого визита
+    let first = false; try { first = localStorage.getItem("ub-upd") == null; } catch(e) {}
+    if (first){ seen = top - 1; try { localStorage.setItem("ub-upd", String(seen)); } catch(e) {} }
+    mark(); setTimeout(toast, 2500);
+    const f = document.getElementById("ftUpd"); if (f) f.onclick = e => { e.preventDefault(); open(); };
+    if (new URLSearchParams(location.search).has("whatsnew") || location.hash === "#whatsnew") setTimeout(open, 600);
+  }
+  return { open, init };
+})();
 /* ---------- вкладки ---------- */
 const TABS = ["dota", "grids", "news", "ladder", "1x6", "custom", "midway", "ruin", "games", "feed", "rating", "cs", "deadlock"];
 let curTab = "1x6", lastDota = "dota";
@@ -8146,6 +8219,7 @@ document.querySelectorAll(".tab[data-tab]").forEach(b => b.onclick = () => setTa
 document.getElementById("supFab").onclick = () => PROF.support();
 if (new URLSearchParams(location.search).get("support")) setTimeout(() => { PROF.support(); try { const u = new URL(location.href); u.searchParams.delete("support"); history.replaceState(null, "", u.pathname + u.search + u.hash); } catch(e) {} }, 1200);
 I18N.init();
+WHATSNEW.init();
 CURSEL.init();
 addEventListener("resize", () => { const a = document.querySelector('.tab[aria-selected="true"]'); if (a) inkTo(a, true); });
 /* листание вкладок свайпом отключено — переключение только кнопками */
@@ -8186,7 +8260,7 @@ const ACTS = {
   search(){ goBuilds(); setTimeout(() => document.getElementById("q").focus({preventScroll: true}), 450); },
   fav(){ setFilter(true, false); goBuilds(); },
   arc(){ setFilter(false, true); goBuilds(); },
-  news(){ NEWS.go(); }, newsCs(){ GAMES.news("cs"); }, newsDl(){ GAMES.news("deadlock"); }, profile(){ PROF.open(); }, feed(){ openFeed(); }, roll(){ roulette(); }, broll(){ buildRoulette(); }, quiz(){ quiz(); }, game(){ GAME.open(); }, duel(){ DUEL.open(); }, lasthit(){ MINI.lasthit(); }, invoker(){ MINI.invoker(); }, premium(){ PROF.premium(); }, chc(){ setTab("custom"); }, midway(){ setTab("midway"); }, support(){ PROF.support(); }, settings(){ PROF.settings(); }, install(){ installApp(); }, shareSite(){ shareLink(SITE_URL + "/", "Blazecrest", "Сборки Dota 1x6, билды Custom Hero Chaos, мета Dota 2 и мини-игры"); }
+  news(){ NEWS.go(); }, newsCs(){ GAMES.news("cs"); }, newsDl(){ GAMES.news("deadlock"); }, profile(){ PROF.open(); }, feed(){ openFeed(); }, roll(){ roulette(); }, broll(){ buildRoulette(); }, quiz(){ quiz(); }, game(){ GAME.open(); }, duel(){ DUEL.open(); }, lasthit(){ MINI.lasthit(); }, invoker(){ MINI.invoker(); }, premium(){ PROF.premium(); }, chc(){ setTab("custom"); }, updates(){ WHATSNEW.open(); }, midway(){ setTab("midway"); }, support(){ PROF.support(); }, settings(){ PROF.settings(); }, install(){ installApp(); }, shareSite(){ shareLink(SITE_URL + "/", "Blazecrest", "Сборки Dota 1x6, билды Custom Hero Chaos, мета Dota 2 и мини-игры"); }
 };
 menu.querySelectorAll(".mi[data-act]").forEach(b => b.onclick = () => closeMenu(ACTS[b.dataset.act]));
 menu.querySelector(".tgmi").addEventListener("click", () => closeMenu());
