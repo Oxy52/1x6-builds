@@ -95,26 +95,57 @@ const RUIN = (() => {
       pool.forEach(p => { const free = [4, 5].filter(n => ![...pos.values()].includes(n)); take(p, p._pref && free.includes(p._pref) ? p._pref : free[0] || p._pref || 5); });
       const hasLanes = T.some(p => p.lane_role);
       T.forEach(p => { p.pos = hasLanes ? pos.get(p) : (byC.indexOf(p) < 3 ? byC.indexOf(p) + 1 : byC.indexOf(p) + 1); delete p._pref; });
-      T.forEach(p => { p.core = p.pos <= 3; p.kp = ((p.kills || 0) + (p.assists || 0)) / Math.max(1, kills); p.nwShare = p.nw / Math.max(1, nw); p.avgD = avgD;
-        const b = p.bench || {}, keys = p.core ? ["gold_per_min", "xp_per_min", "hero_damage_per_min", "last_hits_per_min", "tower_damage", "kills_per_min"] : ["xp_per_min", "hero_damage_per_min", "kills_per_min", "gold_per_min"];
-        const v = keys.map(k => b[k]).filter(x => x != null); p.perf = v.length ? v.reduce((a, x) => a + x, 0) / v.length : .5;
-        const maxD = Math.max(6, avgD * 1.6), c1 = 1 - p.perf, c2 = Math.min(1, (p.deaths || 0) / maxD), c3 = 1 - Math.min(1, p.kp / .7);
-        const c4 = p.core ? clamp(1 - p.nwShare / .25, 0, 1) : m.parsed ? 1 - Math.min(1, ((p.obs_placed || 0) + (p.sen_placed || 0)) / 12) : .3;
-        p.c = [c1, c2, c3, c4]; p.harm = Math.round(100 * (.35 * c1 + .3 * c2 + .2 * c3 + .15 * c4)); }); return { kills, nw }; };
+      T.forEach(p => { p.core = p.pos <= 3; p.kp = ((p.kills || 0) + (p.assists || 0)) / Math.max(1, kills); p.nwShare = p.nw / Math.max(1, nw); p.avgD = avgD; });
+      return { kills, nw }; };
     const tl = prep(L), tw = prep(Wn);
+    // ---- «игра на герое»: 0–100, насколько хорошо сыграл именно этот игрок ----
+    const M = Math.max(10, (m.dur || 0) / 60);
+    const opp = p => { const want = { 1: 3, 2: 2, 3: 1, 4: 5, 5: 4 }[p.pos]; return P.find(q => q.rad !== p.rad && q.pos === want) || null; };
+    P.forEach(p => {
+      const b = p.bench || {}, sup = !p.core;
+      // 1) сравнение с другими игроками на этом же герое (перцентили OpenDota), веса — по роли
+      const W = sup ? { xp_per_min: .2, hero_damage_per_min: .25, kills_per_min: .15, gold_per_min: .1, tower_damage: .05, hero_healing_per_min: (p.hero_healing || 0) > 1500 ? .2 : 0 }
+        : { gold_per_min: .22, last_hits_per_min: .16, xp_per_min: .14, hero_damage_per_min: .2, tower_damage: .12, kills_per_min: .1, hero_healing_per_min: (p.hero_healing || 0) > 3000 ? .08 : 0 };
+      let sw = 0, sv = 0; for (const [k, w] of Object.entries(W)) if (w && b[k] != null){ sw += w; sv += w * b[k]; }
+      const bench = sw ? sv / sw : null;
+      // 2) выживаемость: смерти на 10 минут игры
+      const dr = (p.deaths || 0) / (M / 10), surv = clamp(1 - (dr - (sup ? 1.6 : 1.1)) / 3.6, 0, 1);
+      // 3) участие в убийствах команды
+      const part = clamp(p.kp / (sup ? .62 : .68), 0, 1);
+      // 4) роль: кору — доля богатства команды, саппорту — варды и стаки (если реплей разобран)
+      const share = { 1: .27, 2: .25, 3: .21 }[p.pos] || .2;
+      const role = p.core ? clamp(p.nwShare / share, 0, 1.15) / 1.15
+        : m.parsed ? clamp(((p.obs_placed || 0) + (p.sen_placed || 0) * .6) / (M / 10) / (p.pos === 5 ? 3.4 : 2.6), 0, 1) * .75 + clamp((p.camps_stacked || 0) / 4, 0, 1) * .25 : null;
+      // 5) линия: золото/опыт к 10-й минуте против прямого соперника
+      const o = opp(p); let lane = null, laneTxt = "";
+      if (p.l10 && o && o.l10){ const dg = p.l10[0] - o.l10[0], dx = p.l10[1] - o.l10[1];
+        lane = clamp(.5 + (sup ? dx / 2200 : dg / 2600 + dx / 6000), 0, 1); p.laneOpp = o;
+        laneTxt = `${dg >= 0 ? "+" : "−"}${k1(Math.abs(dg))} золота и ${dx >= 0 ? "+" : "−"}${k1(Math.abs(dx))} опыта к 10 мин против ${hname(o.hero_id)}`; p.laneDg = dg; }
+      p.parts = [["Против игроков на этом герое", bench, .45], ["Выживаемость", surv, .18], ["Участие в драках", part, .15], [p.core ? "Фарм для своей роли" : "Варды и стаки", role, .1], ["Линия", lane, .12]];
+      let tw2 = 0, tv = 0; p.parts.forEach(([, v, w]) => { if (v != null){ tw2 += w; tv += w * v; } });
+      p.play = Math.round(100 * tv / Math.max(.01, tw2)); p.perf = bench == null ? .5 : bench; p.laneTxt = laneTxt; p.dr = dr;
+      p.grade = p.play >= 75 ? ["Отлично", "g5"] : p.play >= 60 ? ["Хорошо", "g4"] : p.play >= 45 ? ["Средне", "g3"] : p.play >= 30 ? ["Слабо", "g2"] : ["Плохо", "g1"];
+    });
+    // вред поражению: чем хуже сыграл и чем важнее позиция, тем больше вклад в поражение
+    const posW = { 1: 1.12, 2: 1.12, 3: 1, 4: .9, 5: .85 };
+    P.forEach(p => { p.harm = clamp(Math.round((100 - p.play) * (posW[p.pos] || 1)), 0, 100); p.c = p.parts; });
     const rank = [...L].sort((a, b) => b.harm - a.harm), gap = rank[0].harm - (rank[1] ? rank[1].harm : 0);
-    return { P, L, Wn, rank, conf: clamp(Math.round(55 + gap * 2.2), 51, 96), tl, tw, lostRad };
+    const full = L.filter(p => p.bench && p.bench.gold_per_min != null).length / Math.max(1, L.length);
+    const best = [...P].sort((a, b) => b.play - a.play)[0];
+    return { P, L, Wn, rank, best, conf: clamp(Math.round(48 + gap * 2.4 + (m.parsed ? 6 : 0) + full * 6), 51, 96), tl, tw, lostRad };
   }
   function why(p, m){
-    const c = p.c, parts = [];
-    const order = [0, 1, 2, 3].sort((a, b) => c[b] - c[a]);
-    for (const k of order.slice(0, 2)){
-      if (k === 0) parts.push(`сыграл хуже, чем ${pct(1 - p.perf)} игроков на этом герое`);
-      if (k === 1) parts.push(`умер ${p.deaths} раз${p.deaths >= p.avgD * 1.3 ? " — больше всех в команде" : ""}`);
-      if (k === 2) parts.push(`участвовал только в ${pct(p.kp)} убийств команды`);
-      if (k === 3) parts.push(p.core ? `для кора слишком мало золота — ${pct(p.nwShare)} богатства команды` : `поставил всего ${(p.obs_placed || 0) + (p.sen_placed || 0)} вардов`);
-    }
-    return parts.join(", ") + ".";
+    const TX = { "Против игроков на этом герое": () => `сыграл хуже, чем ${pct(1 - p.perf)} игроков на этом герое`,
+      "Выживаемость": () => `умер ${p.deaths} раз (${p.dr.toFixed(1)} за 10 минут)${p.deaths >= p.avgD * 1.3 ? " — больше всех в команде" : ""}`,
+      "Участие в драках": () => `участвовал только в ${pct(p.kp)} убийств команды`,
+      "Фарм для своей роли": () => `для ${POS[p.pos] || "кора"} мало золота — ${pct(p.nwShare)} богатства команды`,
+      "Варды и стаки": () => `поставил всего ${(p.obs_placed || 0) + (p.sen_placed || 0)} вардов`,
+      "Линия": () => `проиграл линию: ${p.laneTxt}` };
+    // в объяснение идут только реально слабые стороны (ниже половины), иначе — самая слабая
+    const all = p.parts.filter(([, v]) => v != null).sort((a, b) => a[1] - b[1]), weak0 = all.filter(([k, v]) => v < (k === "Линия" ? .42 : .5));
+    const weak = (weak0.length ? weak0 : all).slice(0, 2).filter(([k, v]) => k !== "Линия" || v < .5);
+    if (!weak.length) return "сыграл в целом ровно, но слабее остальных в команде.";
+    return weak.map(([k]) => TX[k]()).join(", ") + ".";
   }
   function mistakes(p, m){
     const bad = [], good = [], b = p.bench || {}, dur = m.dur || 1;
@@ -125,6 +156,8 @@ const RUIN = (() => {
     if (p.core && (p.tower_damage || 0) < 800 && dur > 1500) bad.push(`Почти не бил строения: ${k1(p.tower_damage)} урона`);
     if (!p.core && m.parsed && (p.obs_placed || 0) + (p.sen_placed || 0) < 6 && dur > 1500) bad.push(`Мало вардов: ${p.obs_placed || 0} обсерверов и ${p.sen_placed || 0} сентри`);
     if (m.parsed && p.life_state_dead && p.life_state_dead / dur > .18) bad.push(`Провёл мёртвым ${pct(p.life_state_dead / dur)} игры`);
+    if (p.laneDg != null && p.laneDg < -1500) bad.push(`Проиграл линию: ${p.laneTxt}`);
+    if (p.laneDg != null && p.laneDg > 1500) good.push(`Выиграл линию: ${p.laneTxt}`);
     if (p.kp >= .65) good.push(`Был почти во всех драках: ${pct(p.kp)}`);
     if (b.gold_per_min != null && b.gold_per_min >= .65) good.push(`Хороший фарм: GPM ${p.gold_per_min}`);
     if (b.hero_damage_per_min != null && b.hero_damage_per_min >= .65) good.push(`Много урона: ${k1(p.hero_damage)}`);
@@ -146,12 +179,16 @@ const RUIN = (() => {
   }
 
   /* ---------- вывод ---------- */
+  // «Игра на герое»: общий процент и из чего он сложился
+  const playBox = p => `<div class="ru-play ${p.grade[1]}"><div class="ru-pv"><b>${p.play}%</b><span>${p.grade[0]}</span><small>игра на ${esc(hname(p.hero_id))}</small></div>
+      <div class="ru-pp">${p.parts.map(([k, v]) => v == null ? "" : `<div><small>${esc(k)}</small><span class="ru-pb" style="--v:${Math.round(v * 100)}%"><i></i></span><b>${Math.round(v * 100)}</b></div>`).join("")}</div></div>`;
   const metric = (l, v) => `<div class="ru-m"><small>${l}</small><b>${v}</b></div>`;
   function card(p, m, A, main){
     const mk = mistakes(p, m), nm = p.personaname || "Аноним";
     return `<article class="ru-card${main ? " main" : ""}">
       <div class="ru-ch"><img class="ru-hi" alt="" src="${esc(main ? himg(p.hero_id) : hicon(p.hero_id))}"><div><span class="ru-lbl">${main ? "Главный руинер" : "Второе место"}</span><b translate="no">${esc(nm)}</b><small>${esc(hname(p.hero_id))} · ${POS[p.pos] || (p.core ? "кор" : "поддержка")}</small></div>
         <div class="ru-score"><b>${p.harm}</b><small>влияние на поражение</small></div></div>
+      ${playBox(p)}
       ${main ? `<p class="ru-why">По статистике сильнее всех потянул вниз: ${esc(why(p, m))} Уверенность модели — <b>${A.conf}%</b>.</p>` : ""}
       <div class="ru-ms">${metric("K / D / A", `${p.kills}/${p.deaths}/${p.assists}`)}${metric("GPM / XPM", `${p.gold_per_min} / ${p.xp_per_min}`)}${metric("Богатство", k1(p.nw))}${metric("Добито крипов", p.last_hits)}${metric("Участие в драках", pct(p.kp))}${metric("Урон по строениям", k1(p.tower_damage))}</div>
       ${mk.bad.length ? `<ul class="ru-l bad">${mk.bad.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${mk.good.length && main ? `<ul class="ru-l good">${mk.good.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
@@ -159,8 +196,8 @@ const RUIN = (() => {
   }
   function table(T, m, A, lost){
     const rows = (lost ? [...T].sort((a, b) => b.harm - a.harm) : T).map(p => `<tr class="ru-row${p.i === cur.me ? " me" : ""}" data-i="${p.i}" tabindex="0" aria-expanded="false" title="Нажми — слоты и тайминги предметов"><td class="ru-th"><img alt="" loading="lazy" src="${esc(hicon(p.hero_id))}"><span><b translate="no">${esc(p.personaname || "Аноним")}</b><small>${esc(hname(p.hero_id))}${p.pos ? " · поз. " + p.pos : ""}</small></span></td>
-      <td>${p.kills}/${p.deaths}/${p.assists}</td><td>${p.gold_per_min}</td><td>${p.xp_per_min}</td><td>${k1(p.hero_damage)}</td><td>${k1(p.nw)}</td>${lost ? `<td><span class="ru-bar" style="--v:${p.harm}%"><i></i><b>${p.harm}</b></span></td>` : ""}</tr>`).join("");
-    return `<div class="ru-tw"><table class="ru-t"><thead><tr><th>Игрок</th><th>K/D/A</th><th>GPM</th><th>XPM</th><th>Урон</th><th>Богатство</th>${lost ? "<th>Вред</th>" : ""}</tr></thead><tbody>${rows}</tbody></table></div>`;
+      <td>${p.kills}/${p.deaths}/${p.assists}</td><td>${p.gold_per_min}</td><td>${p.xp_per_min}</td><td>${k1(p.hero_damage)}</td><td>${k1(p.nw)}</td><td><span class="ru-pl ${p.grade[1]}" title="${esc(p.grade[0])}">${p.play}%</span></td>${lost ? `<td><span class="ru-bar" style="--v:${p.harm}%"><i></i><b>${p.harm}</b></span></td>` : ""}</tr>`).join("");
+    return `<div class="ru-tw"><table class="ru-t"><thead><tr><th>Игрок</th><th>K/D/A</th><th>GPM</th><th>XPM</th><th>Урон</th><th>Богатство</th><th title="Насколько хорошо сыграл на своём герое, 0–100%">Игра</th>${lost ? "<th>Вред</th>" : ""}</tr></thead><tbody>${rows}</tbody></table></div>`;
   }
   // раскрытая строка игрока: 6 слотов, рюкзак и нейтралка с минутой сборки, плюс порядок крупных покупок
   function slots(p, nc){
@@ -187,6 +224,7 @@ const RUIN = (() => {
     out.innerHTML = `
       <div class="ru-sum"><span>Матч <b translate="no">${m.id}</b></span><span>${mmss(m.dur)}</span><span>Победа: <b class="${m.rw ? "rad" : "dire"}">${m.rw ? "Свет" : "Тьма"}</b></span><span>${m.rs} : ${m.ds}</span></div>
       ${cur.me >= 0 ? `<p class="ru-you">${A.L.some(p => p.i === cur.me) ? (top.i === cur.me ? "😬 По статистике руинер — это ты. Бывает! Ниже — что пошло не так." : "Ты был в проигравшей команде — смотри, кто тебя подвёл 👇") : "Ты выиграл этот матч 🎉 Ниже — кто руинил у соперников."}</p>` : ""}
+      ${A.best ? `<p class="ru-mvp"><span>🏅 Лучшая игра в матче —</span> <b translate="no">${esc(A.best.personaname || "Аноним")}</b> на ${esc(hname(A.best.hero_id))}: <b>${A.best.play}%</b></p>` : ""}
       <div class="ru-grid">${card(top, m, A, true)}${sec ? card(sec, m, A, false) : ""}</div>
       <h3 class="ru-h3">Матч в цифрах</h3>
       <div class="ru-nums">${metric("Длительность", mmss(m.dur))}${metric("Победила", m.rw ? "Свет" : "Тьма")}${metric("Разница в золоте", k1(gap))}${metric("Драк", m.parsed ? m.tf.length : "—")}${metric("Снесено строений", m.parsed ? bld : "—")}${metric("Рошанов", m.parsed ? rosh : "—")}</div>
@@ -195,7 +233,7 @@ const RUIN = (() => {
         : `<div class="ru-parse"><p>Реплей этого матча ещё не разобран — драки, смерти по таймингам и варды появятся после разбора. Обычно это занимает 1–3 минуты.</p><button type="button" class="btn btn-ghost" id="ruParse">Разобрать реплей</button></div>`}
       <h3 class="ru-h3">Проигравшие — ${A.lostRad ? "Свет" : "Тьма"} <small class="ru-hh">нажми на игрока — слоты и тайминги</small></h3>${table(A.L, m, A, true)}
       <h3 class="ru-h3">Победители — ${A.lostRad ? "Тьма" : "Свет"}</h3>${table(A.Wn, m, A, false)}
-      <p class="db-note">Оценка — подсказка по статистике, а не приговор: она не видит, кто ошибся на драфте, кто отдал линию и кто кому кричал в микрофон. «Влияние на поражение» — 0–100, считается по сравнению с игроками на том же герое (бенчмарки OpenDota), смертям, участию в драках и богатству/вардам. Данные — <a href="https://www.opendota.com/matches/${m.id}" target="_blank" rel="noopener">OpenDota</a>.</p>`;
+      <p class="db-note">Оценка — подсказка по статистике, а не приговор: она не видит, кто ошибся на драфте, кто отдал линию и кто кому кричал в микрофон. «Игра на герое» (0–100%) — насколько хорошо игрок сыграл: сравнение с другими игроками на этом же герое (бенчмарки OpenDota, веса зависят от роли), смерти за 10 минут, участие в убийствах, фарм для своей позиции или варды и стаки, а в разобранных матчах — линия против прямого соперника к 10-й минуте. «Влияние на поражение» — обратная величина с поправкой на позицию: ошибки кора стоят дороже. Данные — <a href="https://www.opendota.com/matches/${m.id}" target="_blank" rel="noopener">OpenDota</a>.</p>`;
     const pb = out.querySelector("#ruParse"); if (pb) pb.onclick = () => parse(m.id, pb);
     cur.m = m; bindRows();
     try { localStorage.setItem("ub-ruin", String(m.id)); } catch(e) {}

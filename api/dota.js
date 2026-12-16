@@ -132,7 +132,9 @@ function slimRuin(text) {
     obj: (m.objectives || []).filter(o => OBJ.has(o.type)).map(o => [o.time, o.type, o.team != null ? o.team : null, o.key || "", o.slot != null ? o.slot : null]),
     tf: (m.teamfights || []).map(t => [t.start, t.end, t.deaths, (t.players || []).map(p => [p.deaths || 0, p.damage || 0, p.healing || 0, p.gold_delta || 0, Object.values(p.killed || {}).reduce((a, b) => a + b, 0)])]),
     players: (m.players || []).map(p => ({ ...Object.fromEntries(keep.map(k => [k, p[k] == null ? null : p[k]])), bench: bench(p.benchmarks),
-      kl: (p.kills_log || []).map(k => [k.time, String(k.key || "").replace("npc_dota_hero_", "")]), pl: plog(p) })) });
+      kl: (p.kills_log || []).map(k => [k.time, String(k.key || "").replace("npc_dota_hero_", "")]), pl: plog(p),
+      // линия: золото, опыт и добитые крипы к 10-й минуте (только у разобранных матчей)
+      l10: Array.isArray(p.gold_t) && p.gold_t.length > 10 ? [p.gold_t[10] || 0, (p.xp_t || [])[10] || 0, (p.lh_t || [])[10] || 0] : null })) });
 }
 function slimHeroes(text) {
   const keep = ["id", "name", "localized_name", "primary_attr", "attack_type", "roles", "img", "icon", "turbo_picks", "turbo_wins", "pro_pick", "pro_win", "pro_ban", "pub_pick", "pub_win"];

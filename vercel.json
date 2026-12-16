@@ -35,7 +35,7 @@
       ]
     },
     {
-      "source": "/(hero|anim|arcana|build|face)/(.*)",
+      "source": "/(hero|anim|arcana|build|face|mw)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
